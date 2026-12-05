@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sewa Alat Hiking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Pos Sewa Alat Hiking</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="items" role="tab">Daftar alat</button>
+      <button class="tab" data-tab="rentals" role="tab">Penyewaan</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="message" class="message" role="status" hidden></p>
+
+    <!-- TAB ALAT -->
+    <section id="tab-items" class="panel">
+      <div class="panel-head">
+        <h2>Daftar alat</h2>
+        <button id="btn-add-item" class="btn primary">Tambah alat</button>
+      </div>
+
+      <form id="item-form" class="card form-grid" hidden>
+        <input type="hidden" id="item-id" />
+        <label>Nama alat <input id="item-name" required maxlength="80" /></label>
+        <label>Kategori <input id="item-category" required maxlength="40" placeholder="Tenda, Tas, Memasak..." /></label>
+        <label>Harga sewa per hari (Rp) <input id="item-price" type="number" min="0" step="1000" required /></label>
+        <label>Total stok <input id="item-stock" type="number" min="1" required /></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Simpan alat</button>
+          <button type="button" id="item-cancel" class="btn">Batal</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Alat</th><th>Kategori</th><th>Harga / hari</th><th>Ketersediaan</th><th></th></tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB PENYEWAAN -->
+    <section id="tab-rentals" class="panel" hidden>
+      <div class="panel-head">
+        <h2>Penyewaan</h2>
+        <button id="btn-add-rental" class="btn primary">Catat penyewaan</button>
+      </div>
+
+      <form id="rental-form" class="card form-grid" hidden>
+        <label>Alat
+          <select id="rental-item" required></select>
+        </label>
+        <label>Jumlah <input id="rental-qty" type="number" min="1" value="1" required /></label>
+        <label>Nama penyewa <input id="rental-name" required maxlength="80" /></label>
+        <label>Nomor HP <input id="rental-phone" type="tel" required maxlength="20" /></label>
+        <label>Tanggal sewa <input id="rental-start" type="date" required /></label>
+        <label>Tanggal kembali <input id="rental-end" type="date" required /></label>
+        <p id="rental-estimate" class="estimate">Estimasi biaya akan muncul di sini.</p>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Simpan penyewaan</button>
+          <button type="button" id="rental-cancel" class="btn">Batal</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Penyewa</th><th>Alat</th><th>Periode</th><th>Total</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="rentals-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

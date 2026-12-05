@@ -1,0 +1,122 @@
+:root {
+  --pine: #1f3d2b;
+  --pine-dark: #15291d;
+  --fog: #eef1ef;
+  --paper: #ffffff;
+  --ink: #1d2420;
+  --muted: #5f6b64;
+  --line: #d5dcd7;
+  --lake: #2f6f8f;
+  --flag: #f2b705;
+  --danger: #a3341f;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Avenir Next", system-ui, sans-serif;
+  background: var(--fog);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.topbar {
+  background: var(--pine);
+  color: #fff;
+  padding: 1rem 1.25rem 0;
+  border-bottom: 4px solid var(--flag);
+}
+.topbar h1 { margin: 0 0 0.75rem; font-size: 1.35rem; letter-spacing: 0.01em; }
+
+.tabs { display: flex; gap: 0.25rem; }
+.tab {
+  background: transparent;
+  color: #cfe0d5;
+  border: 0;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.tab:hover { background: var(--pine-dark); }
+.tab.active { background: var(--fog); color: var(--pine); font-weight: 600; }
+
+main { max-width: 980px; margin: 0 auto; padding: 1.25rem; }
+
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.panel-head h2 { margin: 0; font-size: 1.2rem; }
+
+.btn {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--pine); }
+.btn.primary { background: var(--pine); color: #fff; border-color: var(--pine); }
+.btn.primary:hover { background: var(--pine-dark); }
+.btn.small { padding: 0.25rem 0.6rem; font-size: 0.875rem; }
+.btn.danger { color: var(--danger); }
+.btn:focus-visible, input:focus-visible, select:focus-visible, .tab:focus-visible {
+  outline: 3px solid var(--lake);
+  outline-offset: 2px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+.form-grid[hidden] { display: none; }
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; color: var(--muted); }
+input, select {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: #fff;
+}
+.form-actions, .estimate { grid-column: 1 / -1; }
+.form-actions { display: flex; gap: 0.5rem; }
+.estimate { margin: 0; font-weight: 600; color: var(--lake); }
+
+.message {
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fff;
+  margin: 0 0 1rem;
+}
+.message.error { border-color: var(--danger); color: var(--danger); }
+.message.ok { border-color: var(--pine); color: var(--pine); }
+
+.table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: 0.85rem; color: var(--muted); font-weight: 600; background: #f7f9f8; }
+tr:last-child td { border-bottom: 0; }
+td.actions { white-space: nowrap; text-align: right; }
+.empty { text-align: center; color: var(--muted); padding: 1.5rem; }
+
+/* Penanda stok: bar hijau = tersedia, sisanya = sedang disewa */
+.stock { display: flex; align-items: center; gap: 0.6rem; }
+.stock-bar { width: 90px; height: 8px; background: var(--flag); border-radius: 4px; overflow: hidden; }
+.stock-bar span { display: block; height: 100%; background: var(--pine); }
+.stock-text { font-size: 0.875rem; white-space: nowrap; }
+
+.badge { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.badge.dipinjam { background: #fff3c4; color: #6b5200; }
+.badge.dikembalikan { background: #dcefe3; color: var(--pine); }
+
+@media (max-width: 600px) {
+  main { padding: 0.9rem; }
+}
