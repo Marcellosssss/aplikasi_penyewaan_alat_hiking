@@ -8,7 +8,7 @@ Aplikasi web manajemen alat hiking, stok, dan penyewaan berbasis **Node.js (Expr
 - **Indikator Stok**: Bar ketersediaan menampilkan jumlah alat yang masih tersedia dari total stok.
 - **Pencatatan Penyewaan**: Catat nama dan nomor HP penyewa, alat, jumlah, serta tanggal sewa dan tanggal kembali, lengkap dengan estimasi biaya.
 - **Stok Otomatis**: Stok berkurang saat alat disewa dan bertambah saat ditandai kembali. Penyewaan ditolak jika stok tidak cukup.
-- **Status Penyewaan**: Indikator status dipinjam atau dikembalikan, dengan penyewaan yang masih berjalan tampil paling atas..
+- **Status Penyewaan**: Indikator status dipinjam atau dikembalikan, dengan penyewaan yang masih berjalan tampil paling atas.
 
 ## Cara Menjalankan
 
